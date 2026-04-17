@@ -26,8 +26,14 @@ class _HomePageState extends State<HomePage> {
         passController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Center(child: Text("All fields required")),
+          content: Center(
+            child: Text(
+              "All fields are required",
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
           behavior: SnackBarBehavior.floating,
+          backgroundColor: Colors.red,
         ),
       );
       return;
@@ -85,7 +91,7 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
         actions: [
-          // 👁 View List Button
+          
           IconButton(
             icon: Icon(Icons.list, color: Colors.white),
             onPressed: () {
@@ -117,11 +123,10 @@ class _HomePageState extends State<HomePage> {
             ),
             child: Column(
               children: [
-               
                 TextField(
                   controller: siteController,
                   decoration: InputDecoration(
-                    labelText: "Website",
+                    labelText: "Enter Website",
                     prefixIcon: Icon(Icons.language),
                     filled: true,
                     fillColor: Colors.grey.shade100,
@@ -133,11 +138,10 @@ class _HomePageState extends State<HomePage> {
 
                 SizedBox(height: 10),
 
-               
                 TextField(
                   controller: userController,
                   decoration: InputDecoration(
-                    labelText: "Username",
+                    labelText: "Enter Username",
                     prefixIcon: Icon(Icons.person),
                     filled: true,
                     fillColor: Colors.grey.shade100,
@@ -149,12 +153,11 @@ class _HomePageState extends State<HomePage> {
 
                 SizedBox(height: 10),
 
-               
                 TextField(
                   controller: passController,
                   obscureText: true,
                   decoration: InputDecoration(
-                    labelText: "Password",
+                    labelText: "Enter Password",
                     prefixIcon: Icon(Icons.lock),
                     filled: true,
                     fillColor: Colors.grey.shade100,
@@ -170,8 +173,11 @@ class _HomePageState extends State<HomePage> {
                   width: double.infinity,
                   child: ElevatedButton.icon(
                     onPressed: addPassword,
-                    icon: Icon(Icons.add),
-                    label: Text("Save Password"),
+                    icon: Icon(Icons.add, color: Colors.lightBlue),
+                    label: Text(
+                      "Save Details",
+                      style: TextStyle(color: Colors.lightBlue),
+                    ),
                   ),
                 ),
               ],

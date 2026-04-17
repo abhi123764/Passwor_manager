@@ -70,13 +70,18 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   @override
+  void dispose() {
+    password.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
         width: double.infinity,
         height: double.infinity,
 
-       
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [Colors.blue, Colors.purple],
@@ -85,72 +90,93 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
 
-        child: Center(
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: EdgeInsets.all(20),
-              child: Card(
-                elevation: 8,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              SizedBox(height: 180),
+
+              Text(
+                "Welcome",
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
                 ),
+              ),
 
-                child: Padding(
-                  padding: EdgeInsets.all(20),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // 🔒 Icon
-                      Icon(Icons.lock, size: 60, color: Colors.blue),
+              SizedBox(height: 5),
 
-                      SizedBox(height: 10),
+              Text(
+                "Secure your passwords",
+                style: TextStyle(fontSize: 19, color: Colors.white),
+              ),
 
-                      Text(
-                        "Password Manager",
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+              SizedBox(height: 100),
 
-                      SizedBox(height: 20),
+              
+              Padding(
+                padding: EdgeInsets.all(20),
+                child: Card(
+                  elevation: 8,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.all(20),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                     
+                        Icon(Icons.lock, size: 60, color: Colors.blue),
 
-                      
-                      TextField(
-                        controller: password,
-                        obscureText: true,
-                        decoration: InputDecoration(
-                          labelText: "Enter Master Password",
-                          prefixIcon: Icon(Icons.lock),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
+                        SizedBox(height: 10),
+
+                        Text(
+                          "Password Manager",
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
-                      ),
 
-                      SizedBox(height: 20),
+                        SizedBox(height: 20),
 
-                    
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          onPressed: isLoading ? null : login,
-                          style: ElevatedButton.styleFrom(
-                            padding: EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(
+                        
+                        TextField(
+                          controller: password,
+                          obscureText: true,
+                          decoration: InputDecoration(
+                            labelText: "Enter Master Password",
+                            prefixIcon: Icon(Icons.lock),
+                            border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: isLoading
-                              ? CircularProgressIndicator(color: Colors.white)
-                              : Text("Login", style: TextStyle(fontSize: 16)),
                         ),
-                      ),
-                    ],
+
+                        SizedBox(height: 20),
+
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: isLoading ? null : login,
+                            style: ElevatedButton.styleFrom(
+                              padding: EdgeInsets.symmetric(vertical: 14),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: isLoading
+                                ? CircularProgressIndicator(color: Colors.white)
+                                : Text("Login", style: TextStyle(fontSize: 16)),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
+            ],
           ),
         ),
       ),

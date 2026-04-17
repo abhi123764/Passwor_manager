@@ -30,28 +30,25 @@ class _EditPageState extends State<EditPage> {
     if (siteController.text.isEmpty ||
         userController.text.isEmpty ||
         passController.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("All fields required")),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("All fields required")));
       return;
     }
 
     final updatedPassword = PasswordModel(
-      id: widget.password.id, 
+      id: widget.password.id,
       site: siteController.text,
       username: userController.text,
       password: passController.text,
     );
 
-     passwordService.updatePassword(
-      widget.password.id,
-      updatedPassword,
-    );
+    passwordService.updatePassword(widget.password.id, updatedPassword);
 
-    Navigator.pop(context); // back to home
+    Navigator.pop(context);
   }
 
-   @override
+  @override
   void dispose() {
     siteController.dispose();
     userController.dispose();
@@ -62,45 +59,105 @@ class _EditPageState extends State<EditPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Edit Password")),
+      appBar: AppBar(
+        title: const Text(
+          "Edit Password",
+          style: TextStyle(color: Colors.white),
+        ),
+        centerTitle: true,
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(colors: [Colors.blue, Colors.purple]),
+          ),
+        ),
+      ),
 
-      body: Padding(
-        padding: EdgeInsets.all(16),
-        child: Column(
-          children: [
-            TextField(
-              controller: siteController,
-              decoration: InputDecoration(
-                labelText: "Website",
-                border: OutlineInputBorder(),
-              ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Card(
+            elevation: 6,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
             ),
-            SizedBox(height: 10),
-            TextField(
-              controller: userController,
-              decoration: InputDecoration(
-                labelText: "Username",
-                border: OutlineInputBorder(),
-              ),
-            ),
-            SizedBox(height: 10),
-            TextField(
-              controller: passController,
-              decoration: InputDecoration(
-                labelText: "Password",
-                border: OutlineInputBorder(),
-              ),
-            ),
-            SizedBox(height: 20),
 
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: updateData,
-                child: Text("Update"),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  const SizedBox(height: 10),
+
+                 
+                  TextField(
+                    controller: siteController,
+                    decoration: InputDecoration(
+                      labelText: "Website",
+                      prefixIcon: const Icon(Icons.language),
+                      filled: true,
+                      fillColor: Colors.grey.shade100,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  
+                  TextField(
+                    controller: userController,
+                    decoration: InputDecoration(
+                      labelText: "Username",
+                      prefixIcon: const Icon(Icons.person),
+                      filled: true,
+                      fillColor: Colors.grey.shade100,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  
+                  TextField(
+                    controller: passController,
+                    decoration: InputDecoration(
+                      labelText: "Password",
+                      prefixIcon: const Icon(Icons.lock),
+                      filled: true,
+                      fillColor: Colors.grey.shade100,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                 
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: updateData,
+                      icon: const Icon(Icons.save, color: Colors.lightBlue),
+                      label: const Text(
+                        "Update Password",
+                        style: TextStyle(color: Colors.lightBlue),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        backgroundColor: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            )
-          ],
+            ),
+          ),
         ),
       ),
     );

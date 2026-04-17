@@ -27,9 +27,36 @@ class _PasswordListPageState extends State<PasswordListPage> {
       visibilityList = List.generate(data.length, (_) => false);
     }
 
+    void showDeleteDialog(String id) {
+      showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text("Delete Password"),
+          content: const Text("Are you sure you want to delete this password?"),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context); // close dialog
+              },
+              child: const Text("Cancel"),
+            ),
+
+            TextButton(
+              onPressed: () {
+                passwordService.deletePassword(id);
+                Navigator.pop(context); // close dialog
+                setState(() {}); // refresh UI
+              },
+              child: const Text("Delete", style: TextStyle(color: Colors.red)),
+            ),
+          ],
+        ),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
-        title: Text("Saved Passwords"),
+        title: Text("Saved Passwords", style: TextStyle(color: Colors.white)),
         centerTitle: true,
         flexibleSpace: Container(
           decoration: BoxDecoration(
@@ -41,7 +68,7 @@ class _PasswordListPageState extends State<PasswordListPage> {
       body: data.isEmpty
           ? Center(
               child: Text(
-                "No passwords saved",
+                "No saved passwords found",
                 style: TextStyle(fontSize: 19, color: Colors.grey),
               ),
             )
@@ -174,7 +201,7 @@ class _PasswordListPageState extends State<PasswordListPage> {
                             SizedBox(width: 8),
 
                             TextButton.icon(
-                              onPressed: () => deletePassword(item.id),
+                              onPressed: () => showDeleteDialog(item.id),
                               icon: Icon(Icons.delete, color: Colors.red),
                               label: Text(
                                 "Delete",
