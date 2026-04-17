@@ -14,8 +14,8 @@ class _PasswordListPageState extends State<PasswordListPage> {
 
   List<bool> visibilityList = [];
 
-  void deletePassword(int index) {
-    passwordService.deletePassword(index);
+  void deletePassword(String id) {
+    passwordService.deletePassword(id);
     setState(() {});
   }
 
@@ -42,7 +42,7 @@ class _PasswordListPageState extends State<PasswordListPage> {
           ? Center(
               child: Text(
                 "No passwords saved",
-                style: TextStyle(fontSize: 16, color: Colors.grey),
+                style: TextStyle(fontSize: 19, color: Colors.grey),
               ),
             )
           : ListView.builder(
@@ -69,7 +69,6 @@ class _PasswordListPageState extends State<PasswordListPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // 🌐 WEBSITE
                         Center(
                           child: Column(
                             children: [
@@ -93,7 +92,6 @@ class _PasswordListPageState extends State<PasswordListPage> {
 
                         SizedBox(height: 12),
 
-                        // 👤 USERNAME
                         Row(
                           children: [
                             CircleAvatar(
@@ -113,7 +111,6 @@ class _PasswordListPageState extends State<PasswordListPage> {
 
                         SizedBox(height: 10),
 
-                        // 🔑 PASSWORD
                         Row(
                           children: [
                             CircleAvatar(
@@ -154,18 +151,15 @@ class _PasswordListPageState extends State<PasswordListPage> {
 
                         Divider(height: 20),
 
-                        // ACTIONS
                         Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            // ✏️ EDIT
                             TextButton.icon(
                               onPressed: () async {
                                 await Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (_) =>
-                                        EditPage(password: item, index: index),
+                                    builder: (_) => EditPage(password: item),
                                   ),
                                 );
                                 setState(() {});
@@ -179,9 +173,8 @@ class _PasswordListPageState extends State<PasswordListPage> {
 
                             SizedBox(width: 8),
 
-                            // ❌ DELETE
                             TextButton.icon(
-                              onPressed: () => deletePassword(index),
+                              onPressed: () => deletePassword(item.id),
                               icon: Icon(Icons.delete, color: Colors.red),
                               label: Text(
                                 "Delete",

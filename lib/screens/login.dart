@@ -76,7 +76,7 @@ class _LoginPageState extends State<LoginPage> {
         width: double.infinity,
         height: double.infinity,
 
-        // 🌈 Gradient Background
+       
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [Colors.blue, Colors.purple],
@@ -115,7 +115,7 @@ class _LoginPageState extends State<LoginPage> {
 
                       SizedBox(height: 20),
 
-                      // 🔑 Password Field
+                      
                       TextField(
                         controller: password,
                         obscureText: true,
@@ -130,7 +130,7 @@ class _LoginPageState extends State<LoginPage> {
 
                       SizedBox(height: 20),
 
-                      // 🔘 Button
+                    
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(

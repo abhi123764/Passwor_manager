@@ -33,19 +33,19 @@ class _HomePageState extends State<HomePage> {
       return;
     }
 
-    passwordService.addPassword(
-      PasswordModel(
-        site: siteController.text,
-        username: userController.text,
-        password: passController.text,
-      ),
+    final newPassword = PasswordModel(
+      id: DateTime.now().toString(),
+      site: siteController.text,
+      username: userController.text,
+      password: passController.text,
     );
+
+    passwordService.addPassword(newPassword);
 
     siteController.clear();
     userController.clear();
     passController.clear();
 
-    // 👉 Go to list screen
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => PasswordListPage()),
@@ -60,6 +60,14 @@ class _HomePageState extends State<HomePage> {
       context,
       MaterialPageRoute(builder: (_) => LoginPage()),
     );
+  }
+
+  @override
+  void dispose() {
+    siteController.dispose();
+    userController.dispose();
+    passController.dispose();
+    super.dispose();
   }
 
   @override
@@ -109,7 +117,7 @@ class _HomePageState extends State<HomePage> {
             ),
             child: Column(
               children: [
-                // 🌐 Website
+               
                 TextField(
                   controller: siteController,
                   decoration: InputDecoration(
@@ -125,7 +133,7 @@ class _HomePageState extends State<HomePage> {
 
                 SizedBox(height: 10),
 
-                // 👤 Username
+               
                 TextField(
                   controller: userController,
                   decoration: InputDecoration(
@@ -141,7 +149,7 @@ class _HomePageState extends State<HomePage> {
 
                 SizedBox(height: 10),
 
-                // 🔑 Password
+               
                 TextField(
                   controller: passController,
                   obscureText: true,

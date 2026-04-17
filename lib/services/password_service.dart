@@ -9,14 +9,14 @@ class PasswordService {
   }
 
   void addPassword(PasswordModel data) {
-    box.add(data);
+    box.put(data.id, data);
   }
 
-  void deletePassword(int index) {
-    box.deleteAt(index);
+  void deletePassword(String key) {
+    box.delete(key);
   }
 
-  void updatePassword(int index, PasswordModel data) {
-    box.putAt(index, data);
+  void updatePassword(String key, PasswordModel data) {
+    box.put(key, data);
   }
 }

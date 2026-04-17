@@ -4,9 +4,8 @@ import '../services/password_service.dart';
 
 class EditPage extends StatefulWidget {
   final PasswordModel password;
-  final int index;
 
-  const EditPage({super.key, required this.password, required this.index});
+  const EditPage({super.key, required this.password});
 
   @override
   State<EditPage> createState() => _EditPageState();
@@ -37,16 +36,27 @@ class _EditPageState extends State<EditPage> {
       return;
     }
 
-    passwordService.updatePassword(
-      widget.index,
-      PasswordModel(
-        site: siteController.text,
-        username: userController.text,
-        password: passController.text,
-      ),
+    final updatedPassword = PasswordModel(
+      id: widget.password.id, 
+      site: siteController.text,
+      username: userController.text,
+      password: passController.text,
+    );
+
+     passwordService.updatePassword(
+      widget.password.id,
+      updatedPassword,
     );
 
     Navigator.pop(context); // back to home
+  }
+
+   @override
+  void dispose() {
+    siteController.dispose();
+    userController.dispose();
+    passController.dispose();
+    super.dispose();
   }
 
   @override

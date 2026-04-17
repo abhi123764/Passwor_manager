@@ -17,21 +17,24 @@ class PasswordModelAdapter extends TypeAdapter<PasswordModel> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return PasswordModel(
-      site: fields[0] as String,
-      username: fields[1] as String,
-      password: fields[2] as String,
+      id: fields[0] as String,
+      site: fields[1] as String,
+      username: fields[2] as String,
+      password: fields[3] as String,
     );
   }
 
   @override
   void write(BinaryWriter writer, PasswordModel obj) {
     writer
-      ..writeByte(3)
+      ..writeByte(4)
       ..writeByte(0)
-      ..write(obj.site)
+      ..write(obj.id)
       ..writeByte(1)
-      ..write(obj.username)
+      ..write(obj.site)
       ..writeByte(2)
+      ..write(obj.username)
+      ..writeByte(3)
       ..write(obj.password);
   }
 
